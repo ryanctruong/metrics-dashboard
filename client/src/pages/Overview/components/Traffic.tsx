@@ -27,27 +27,27 @@ const Traffic = () => {
         ? [
             {
                 label: "Total Unique Visitors",
-                current: trafficData.total_unique_visits,
-                previous: trafficData.unique_visits_last_30,
+                current: trafficData.unique_visits_last_30,
+                previous: trafficData.unique_visits_previous_30,
             },
             {
                 label: "Total Page Views",
-                current: trafficData.home_page_views
-                    + trafficData.changelog_page_views
-                    + trafficData.article_page_views,
-                previous: trafficData.home_page_views_last_30
+                current: trafficData.home_page_views_last_30
                     + trafficData.changelog_page_views_last_30
                     + trafficData.article_page_views_last_30,
+                previous: trafficData.home_page_views_previous_30
+                    + trafficData.changelog_page_views_previous_30
+                    + trafficData.article_page_views_previous_30,
             },
             {
                 label: "Total Submissions",
-                current: trafficData.total_contact_submissions,
-                previous: trafficData.contact_submissions_last_30,
+                current: trafficData.contact_submissions_last_30,
+                previous: trafficData.contact_submissions_previous_30,
             },
             {
                 label: "Avg Session Length",
-                current: trafficData.avg_session_length_seconds,
-                previous: trafficData.avg_session_length_seconds_last_30,
+                current: trafficData.avg_session_length_seconds_last_30,
+                previous: trafficData.avg_session_length_seconds_previous_30,
             },
         ].map(({ label, current, previous }) => ({
             label,
