@@ -12,3 +12,11 @@ def pweb_traffic():
     conn.close()
 
     return data
+
+@pweb_router.get("/pweb/metrics")
+def pweb_metrics():
+    conn = db.get_connection()
+    data = pweb_services.get_sql_data(conn, "metrics.sql")
+    conn.close()
+
+    return data
