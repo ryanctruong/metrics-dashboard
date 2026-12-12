@@ -2,7 +2,7 @@ from fastapi import APIRouter
 
 import config
 import src.utils.db as db
-import server.src.utils.cloud_run_health as cloud_run_health
+import src.utils.cloud_run_health as cloud_run_health
 
 overview_router = APIRouter()
 
