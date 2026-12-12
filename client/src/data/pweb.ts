@@ -23,7 +23,4 @@ export type PwebTraffic = {
     total_contact_submissions: number;
     contact_submissions_last_30: number;
     contact_submissions_previous_30: number;
-    visitors_today: number;
-    visitors_yesterday: number;
-    visitors_day_before_yesterday: number;
 };
