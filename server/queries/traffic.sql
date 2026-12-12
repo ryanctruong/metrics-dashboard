@@ -119,9 +119,29 @@ contact_stats AS (
         ) AS contact_submissions_previous_30
     FROM public.contact_submissions
     CROSS JOIN bounds b
+),
+daily_stats AS (
+    SELECT
+        COUNT(DISTINCT s.visitor_id) FILTER (
+            WHERE (s.started_at AT TIME ZONE 'America/Chicago')::date = d.today
+        ) AS visitors_today,
+        COUNT(DISTINCT s.visitor_id) FILTER (
+            WHERE (s.started_at AT TIME ZONE 'America/Chicago')::date = d.today - 1
+        ) AS visitors_yesterday,
+        COUNT(DISTINCT s.visitor_id) FILTER (
+            WHERE (s.started_at AT TIME ZONE 'America/Chicago')::date = d.today - 2
+        ) AS visitors_day_before_yesterday
+    FROM public.visit_sessions s
+    CROSS JOIN bounds b
+    CROSS JOIN LATERAL (
+        SELECT (b.period_end AT TIME ZONE 'America/Chicago')::date AS today
+    ) d
+    WHERE s.started_at >= ((d.today - 2)::timestamp AT TIME ZONE 'America/Chicago')
+      AND s.started_at < b.period_end
 )
-SELECT v.*, p.*, s.*, c.*
+SELECT v.*, p.*, s.*, c.*, d.*
 FROM visitor_stats v
 CROSS JOIN page_stats p
 CROSS JOIN session_stats s
 CROSS JOIN contact_stats c
+CROSS JOIN daily_stats d
